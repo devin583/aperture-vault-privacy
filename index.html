@@ -185,7 +185,7 @@
           <p class="subtitle">隐私政策 · English and 简体中文</p>
           <div class="meta">
             <span>Effective date / 生效日期: <time datetime="2026-12-12">December 12, 2026 / 2026 年 12 月 12 日</time></span>
-            <span>Applies to version / 适用版本: 0.8.1</span>
+            <span>Applies to version / 适用版本: 0.8.2</span>
           </div>
           <nav class="language-nav" aria-label="Language / 语言">
             <a href="#english" lang="en">English</a>
@@ -228,6 +228,7 @@
 <li>By default the raw unlocked key remains only in trusted memory-backed session storage and is removed on manual/idle lock or browser-session end. Users may separately confirm Never auto-lock, including browser restarts. This persistently stores the raw key in browser local storage restricted to trusted extension contexts, without OS keychain protection. Anyone able to use or read the profile may access all credentials. Manual lock or changing to another policy removes this material. If Never auto-lock remains selected, the next explicit master-password unlock saves the material again. Encrypted backups never include the key.</li>
 <li>Users may explicitly choose Device-only mode without setting a master password. A cryptographically random local AES-256 key encrypts the vault and persists in browser-profile storage restricted to trusted extension contexts, allowing access across browser restarts. There is no master-password barrier or OS keychain protection; anyone able to use or read the profile may access all credentials. This mode never auto-locks. Manual or timed locking requires setting a master password and re-encrypting first. Existing vaults are never converted automatically. Conversion preserves credentials, password history and generation recovery. If the local key is lost, ciphertext is preserved and recovery requires an independent backup, not an unknown master password.</li>
 <li>The in-memory search index exists only on an unlocked extension page and is cleared on lock.</li>
+<li>While the browser is running, an assigned global shortcut can open Quick search from another app. Search uses local account summaries. It does not read text from other apps or send cross-site results to websites. The window requests an individual password only when the user chooses to view or copy it. A revealed password is hidden after 15 seconds or sooner when the selection changes, the window loses focus or the vault locks.</li>
 <li>Non-sensitive preferences and operational settings—including language, theme, auto-lock policy, and per-origin feature enablement—are stored separately in browser local storage and are not part of the encrypted credential vault or its encrypted backup.</li>
 <li>Export downloads a local encrypted JSON file. Master-password backups remain protected by the original master password. Exporting from Device-only mode requires a separate backup password and freshly re-encrypts the payload with PBKDF2-HMAC-SHA-256, a random salt and 600,000 iterations. It never exports the device key or changes the live mode. Restore verifies the backup password before the user confirms the destination mode. In master-password mode, that backup password becomes the restored vault's master password; Device-only restore generates a new local key. Legacy master-password backups remain supported. Backups cannot enable feature preferences or website permissions.</li>
 <li>If the user chooses Copy, the selected plaintext password is written to the operating-system clipboard. The extension does not automatically clear the clipboard; later retention is controlled by the operating system and user environment.</li></ul>
@@ -289,6 +290,7 @@
 <li>默认解锁密钥仅保存在可信的内存型会话存储中，闲置锁定、手动锁定或浏览器会话结束后清除。用户可另行明确确认“永不自动锁定（含浏览器重启）”：原始解锁密钥会持久保存在仅可信扩展上下文可读的本地浏览器存储中，不受系统钥匙串保护。能使用或读取此浏览器配置文件的人可能访问全部凭据。手动锁定或改回其他策略移除此材料；保留“永不自动锁定”策略时，下次主动输入主密码解锁会重新保存材料。加密备份从不包含该密钥。</li>
 <li>用户也可明确选择“仅此设备免密码”模式：不设置主密码，使用浏览器本地密码学随机数生成的 AES-256 密钥加密安全舱，并将该密钥持久保存在仅可信扩展上下文可读的浏览器配置中，跨浏览器重启自动可用。此模式没有主密码屏障或系统钥匙串保护；能使用或读取该配置的人可能访问全部凭据。它不会自动锁定；锁定或启用定时锁定前必须先设置主密码并重新加密。现有安全舱不会自动转换模式。切换模式保留凭据、历史和生成恢复记录；若本机密钥遗失，扩展保留密文并提示从独立备份恢复，不能通过未知主密码解锁。</li>
 <li>内存搜索索引只在已解锁的扩展页面中存在，并在锁定后清除。</li>
+<li>浏览器运行且快捷键已分配时，可从其他应用呼出扩展的快速查找窗口。查找只使用本地账号摘要，不读取其他应用中的文字，也不会将跨站结果发送给网页。只有用户要求查看或复制密码时，窗口才会请求该条密码。显示的密码在 15 秒后隐藏，切换结果、窗口失焦或锁定会立即清除显示的明文。</li>
 <li>语言、主题、自动锁定策略、逐来源功能启用状态等非敏感偏好和运行设置，会单独保存在浏览器本地存储中，不属于加密凭据库或其加密备份。</li>
 <li>主密码模式导出的 JSON 备份继续受原主密码保护。免密码模式导出时必须另设备份密码，使用新随机盐和 PBKDF2-HMAC-SHA-256（600,000 次）重新加密；不包含本机密钥，也不改变当前安全舱模式。恢复先用备份密码验证，用户再明确选择目标模式；选择主密码模式时，备份密码成为恢复后安全舱的主密码，选择免密码模式时生成新的本机密钥。旧版主密码备份仍受支持；功能偏好及网站授权不会由备份开启。</li>
 <li>如果用户选择复制，所选明文密码会写入操作系统剪贴板；扩展不会自动清空剪贴板，后续保留时间由操作系统和用户环境控制。</li></ul>
