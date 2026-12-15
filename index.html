@@ -184,8 +184,8 @@
           <h1>Privacy Policy</h1>
           <p class="subtitle">隐私政策 · English and 简体中文</p>
           <div class="meta">
-            <span>Effective date / 生效日期: <time datetime="2026-12-14">December 14, 2026 / 2026 年 12 月 14 日</time></span>
-            <span>Applies to version / 适用版本: 0.8.2 – 0.8.5</span>
+            <span>Effective date / 生效日期: <time datetime="2026-12-15">December 15, 2026 / 2026 年 12 月 15 日</time></span>
+            <span>Applies to version / 适用版本: 0.8.2 – 0.8.7</span>
           </div>
           <nav class="language-nav" aria-label="Language / 语言">
             <a href="#english" lang="en">English</a>
@@ -204,7 +204,7 @@
 <li>username, password, and notes;</li>
 <li>locally generated passwords with their creation times and exact origins, and replaced credential passwords with their timestamps;</li>
 <li>last-used time, use count, deletion markers and revision information in the encrypted vault;</li>
-<li>language, theme, auto-lock policy, separate all-site field-suggestion and post-submit save settings, per-origin enablement and never-remind exclusions;</li>
+<li>language, theme, auto-lock policy, the key-only sign-in preference, separate all-site field-suggestion and post-submit save settings, per-origin enablement and never-remind exclusions;</li>
 <li>the master or separate backup password during entry and, for optional sync, the WebDAV address, folder, account, app password and sync password; and</li>
 <li>the current page title, origin and path, login-form structure, labels, and field metadata needed locally to identify sign-in fields for an explicit read or fill, or for an enabled trusted-submit prompt.</li></ul>
 <p>When the user chooses Save this login, the extension identifies the form locally, reads the username and password and asks for confirmation in the extension. It does not retain a copy of the page or the full form. Suggestions match the scheme, full hostname and effective port. A path prefix may further restrict matching. Searching All accounts can show records from multiple subdomains without granting permission to fill them on another subdomain.</p>
@@ -212,6 +212,7 @@
 <p><strong>0.8.5</strong> · New password suggestions on HTTP are off by default. Users may enable or disable them for one private or loopback IP and port from the toolbar. Only the primary new password field in a top-level page offers generation. A separate Vault window shows the result, keeps an encrypted recovery record and asks for confirmation before filling. The generator binds to the origin and document and field identifiers without the username or reset link. HTTP traffic is unencrypted. This option does not enable account suggestions or post-submit saving.</p>
 <p><strong>0.8.5</strong> · The visible toolbar checks its connection without accessing passwords or extending the unlock period. It clears displayed passwords on disconnect and checks the original document and lock state before restoring a generated record.</p>
 <p>The extension uses the browser’s local cryptographic random generator. Opening a suggestion in a recognized HTTPS registration or password-change form shows the proposed password in plain text beside the new-password field. The preview leaves the website’s fields untouched. Unused suggestions are excluded from Recent, backups and sync. The confirmation field does not offer a separate suggestion.</p>
+<p><strong>0.8.7</strong> · After a user deletes, cuts or undoes input in a new-password or confirmation field, Vault checks locally whether the field is empty. Where the browser provides no empty-state flag, it compares the field value with an empty string after that edit. This check neither records nor sends the input. Suggestions resume only when neither field has an unfinished entry. Clearing an accepted new password cancels that generation’s one-time save prompt. Separately enabled post-submit prompts remain available.</p>
 <p>When the user chooses “Use password”, the extension first saves an encrypted recovery record of that exact password. It rechecks the original page and fields before filling the new password and any applicable confirmation field. If the record cannot be saved, it does not fill the form. The standalone generator and manager save encrypted recovery before displaying generated values. The extension never submits the form or determines whether the website accepted the password.</p>
 <p>Trusted session storage holds a preview marker for up to 10 minutes. It contains only the origin, tab and frame IDs, a random identifier and expiry. A standalone generator linked to a website may separately retain the origin, path, title, username, tab, frame, document and field-binding IDs for up to 10 minutes. Neither association contains the generated password.</p>
 <p>Explicit use on HTTPS prepares a one-time submission association for the original form for up to 10 minutes unless the user excluded that site from reminders. It contains only the origin, paths, identifiers and expiry. It contains no username or password. Closing the generator leaves it valid. Submitting the form consumes it. Locking, vault replacement, permission revocation or loss of the original page also invalidates it. The save review described below opens only after submission.</p>
@@ -223,7 +224,7 @@
 <h3>Local storage and security</h3>
 <p>The unified quick panel stores operational associations in trusted session storage with a validity of at most 30 minutes: extension window/document identity, source tab/frame/document, generation/review record IDs, and the selected generated-record ID. Toolbar disconnection invalidates and clears its association. Expired associations cannot be reused and are removed during subsequent association cleanup or browser-session end; related native-window closure also clears them. Review drafts retained while switching panel tabs remain bounded by the original two- or ten-minute review lifetime, never extended by switching. Lock, vault replacement and access-mode conversion clear sensitive temporary state. A backup password is used only for that export encryption or restore verification, never stored or sent to a website.</p>
 <p>Those panel associations also include the source page title and address used to verify the bound page. A normal toolbar source address may contain query parameters, but not a fragment. This is temporary local use only, never uploaded, and differs from the query-free origin/path in a pending save review.</p>
-<p>All-site field suggestions and all-site post-submit save prompts are independent and default off; importing or migrating does not enable them. They share an explicitly granted broad HTTPS permission. Suggestions alone never enable typed-password capture, automatic filling or submission. Broad access is removed only when both options are off. If the browser also removes narrower per-site grants, feature preferences remain stored but must be explicitly reauthorized before use. Alongside trusted native submission, save prompts recognize trusted clicks or Enter submissions for sign-in, registration or password changes in a reliable local region. They do not intercept network requests, infer success or capture general typing. Separate OTP values are never read or saved. Exact-origin exclusions still apply under global saving, and submitted credentials always require confirmation.</p>
+<p>All-site field suggestions and all-site post-submit save prompts are independent and default off; importing or migrating does not enable them. They share an explicitly granted broad HTTPS permission. Field suggestions alone do not collect typed passwords for saving, automatically fill forms or submit them. Broad access is removed only when both options are off. If the browser also removes narrower per-site grants, feature preferences remain stored but must be explicitly reauthorized before use. Alongside trusted native submission, save prompts recognize trusted clicks or Enter submissions for sign-in, registration or password changes in a reliable local region. They do not intercept network requests, infer success or capture general typing. Separate OTP values are never read or saved. Exact-origin exclusions still apply under global saving, and submitted credentials always require confirmation.</p>
 <p>On reliably identified username-first sign-in pages, an explicit credential choice returns and fills only the username; the content script receives no password for that step. The password step requires another credential choice. The extension does not submit automatically, infer an account across pages or record typing.</p>
 <ul><li>The credential vault—including saved site records, credentials, notes, and their usage metadata—is encrypted with AES-256-GCM before it is written to browser local storage.</li>
 <li>Generated-password recovery and replaced-password history are encrypted inside the same vault, never written to unencrypted preferences, indexed for search, or sent to other websites.</li>
@@ -269,7 +270,7 @@
 <li>用户名、密码和备注；</li>
 <li>本地生成的密码及其生成时间、精确来源，以及每条凭据被替换的旧密码及时间；</li>
 <li>加密密码库中的最近使用时间、使用次数、删除标记和同步版本信息；</li>
-<li>语言、主题、自动锁定策略、分别启用字段提示与提交后保存提醒的全站开关，以及逐来源启用和不再提醒的排除设置；</li>
+<li>语言、主题、自动锁定策略、登录时只显示钥匙的偏好、分别启用字段提示与提交后保存提醒的全站开关，以及逐来源启用和不再提醒的排除设置；</li>
 <li>用户输入的主密码或独立备份密码，以及选用同步时输入的 WebDAV 地址、文件夹、账号、应用密码与同步密码；</li>
 <li>为了执行用户明确要求的读取或填充，或已启用的可信提交提示，而在本地识别登录字段所需的当前页面标题、来源和路径、登录表单结构、标签及字段元数据。</li></ul>
 <p>用户选择“保存当前登录”时，扩展在本地识别表单、读取账号和密码，并在扩展界面中请用户确认。扩展不会保留页面副本或整张表单。账号建议按协议、完整主机名和有效端口匹配，路径前缀可进一步限制范围。“全部账号”可以搜索不同子域的记录，但不能据此将它们填入其他子域。</p>
@@ -277,6 +278,7 @@
 <p><strong>0.8.5</strong> · 使用私有或回环 IP 的 HTTP 页面默认关闭新密码建议。用户可在快捷面板单独为该 IP 和端口开启或关闭。Vault 仅在顶层页面的新密码框提示生成，独立窗口内预览并保留加密恢复记录。生成器只关联来源和文档、字段标识，不关联账号或重置链接。每次填入前均需确认。HTTP 传输未加密，此功能不会开启登录账号提示或提交保存。</p>
 <p><strong>0.8.5</strong> · 快捷面板可见时定期检查连接，不读取密码或延长解锁时间。断开后先清除显示的密码，重新核对原页面与解锁状态后才可从加密记录恢复。</p>
 <p>扩展使用浏览器本地密码学随机数生成密码。打开已识别的 HTTPS 注册或改密表单中的新密码建议时，扩展在字段旁以明文显示候选。预览期间不写入网页，未采用的候选不会进入“最近”、备份或同步。确认密码框不单独建议密码。</p>
+<p><strong>0.8.7</strong> · 在新密码或确认栏中手动删除、剪切或撤销输入时，Vault 仅在本机判断该栏是否已空。浏览器未提供空值状态时，会在该次编辑后将字段值与空字符串比较。这个判断不记录或发送输入内容。新密码栏和适用的确认栏均为空时，才会重新建议生成。清空已采用的新密码会取消该次生成关联的保存提醒，不影响已单独开启的提交保存设置。</p>
 <p>选择“使用强密码”后，扩展先将选中的密码写入加密恢复记录，再核对原页面和字段，填入新密码及适用的确认框。写入失败时不会填充。独立生成器和管理中心的生成操作会先写入加密恢复记录，再显示密码。扩展不会提交表单，也无法判断网站是否接受密码。</p>
 <p>网页预览会在可信会话存储中保留最长 10 分钟的标记，仅含来源、标签页和框架标识、随机标识和期限。关联网页的独立生成器可另存来源与路径、页面标题、账号、标签页、框架、文档和字段关联标识，最长 10 分钟。以上关联均不含生成的密码。</p>
 <p>在 HTTPS 页面明确使用生成密码后，除非该网站已设为“不再提醒”，扩展会为原表单保留一次性提交关联，最长 10 分钟。该关联只含来源、路径、标识和期限，不含账号或密码。关闭生成器不影响关联。提交使用后即失效，锁定、更换密码库、撤回权限或原页面失效也会使它失效。提交后才进入下述保存复核。</p>
@@ -288,7 +290,7 @@
 <h3>本地存储与安全</h3>
 <p>统一快捷面板在可信会话存储中保存有效期最长 30 分钟的运行关联信息（扩展窗口/文档身份、原网站标签/框架/文档、生成或复核记录标识和选中的生成记录标识）。工具栏连接断开后关联失效并清理；过期关联不能再使用，会在后续关联清理或浏览器会话结束时移除，相关原生窗口关闭也会清理。面板内切换时保留的复核草稿仍受原复核的 2 分钟或 10 分钟期限约束，不会因切换延长；锁定、替换安全舱和更改访问模式会清除敏感临时状态。备份密码只用于当次加密或恢复验证，不会保存或发送给网页。</p>
 <p>上述面板关联还包含原网页标题及用于核对绑定页面的地址。普通工具栏入口的地址可包含查询参数（不包含锚点），仅在本机临时使用，不上传；这与待保存复核中去除查询参数的来源/路径字段不同。</p>
-<p>可选的全站字段提示与全站提交保存提醒分别控制、均默认关闭；导入或迁移不会自动开启。两者共用用户主动授予的广泛 HTTPS 访问权限，只开启字段提示不会因检测而读取所填密码、自动填充或提交。只有两项都关闭才撤回广泛授权；浏览器若同时移除较窄逐站授权，原功能偏好仍保留，但必须重新授权才能工作。除可信原生提交外，保存提醒也识别可靠局部区域内登录、注册或改密操作的真实点击或回车提交，不拦截网络请求、不推断成功、不采集日常输入。独立验证码值不读取、不保存。全站保存仍受精确来源排除约束，不会自动写入凭据。</p>
+<p>可选的全站字段提示与全站提交保存提醒分别控制、均默认关闭；导入或迁移不会自动开启。两者共用用户主动授予的广泛 HTTPS 访问权限，只开启字段提示不会采集手输密码用于保存，也不会自动填充或提交。只有两项都关闭才撤回广泛授权；浏览器若同时移除较窄逐站授权，原功能偏好仍保留，但必须重新授权才能工作。除可信原生提交外，保存提醒也识别可靠局部区域内登录、注册或改密操作的真实点击或回车提交，不拦截网络请求、不推断成功、不采集日常输入。独立验证码值不读取、不保存。全站保存仍受精确来源排除约束，不会自动写入凭据。</p>
 <p>在可靠识别的分步登录账号页，用户选择凭据后只返回和填入账号，网页内容脚本不会收到该凭据的密码。密码步骤仍需再次选择凭据；不自动提交、不跨页面推断账号或记录输入过程。</p>
 <ul><li>凭据库（包括已保存的网站记录、凭据、备注和相应使用元数据）在写入浏览器本地存储前，整体使用 AES-256-GCM 加密。</li>
 <li>生成密码恢复记录和被替换的密码历史与凭据库一起加密；不写入未加密偏好、不进入搜索索引，也不传给其他网页。</li>
